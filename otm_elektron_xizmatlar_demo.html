@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OTM Elektron Xizmatlari</title>
+<style>
+:root{--navy:#17345c;--blue:#2463a6;--light:#f3f6fb;--ink:#1e293b;--muted:#64748b;--line:#e4eaf2;--green:#16845b}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--light);color:var(--ink)}
+header{background:linear-gradient(120deg,#17345c,#2875b9);color:white;padding:22px 5%;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:12px;background:#fff;color:var(--navy);display:grid;place-items:center;font-weight:800;font-size:19px}
+.brand h1{font-size:20px;margin:0 0 4px}.brand p{margin:0;font-size:12px;opacity:.85}
+header button{background:#fff;color:var(--navy);border:0;border-radius:9px;padding:10px 15px;font-weight:700;cursor:pointer}
+.hero{padding:35px 5% 28px;background:white}.hero h2{margin:0 0 9px;font-size:28px;color:var(--navy)}.hero p{margin:0;color:var(--muted);max-width:720px;line-height:1.5}
+.wrap{max-width:1180px;margin:24px auto;padding:0 20px}.layout{display:grid;grid-template-columns:230px 1fr;gap:20px}
+aside,.panel,.service{background:white;border:1px solid var(--line);border-radius:14px}
+aside{padding:14px;height:max-content}.navbtn{width:100%;text-align:left;padding:12px;border:0;background:transparent;border-radius:9px;color:#334155;cursor:pointer;font-size:14px;margin:2px 0}.navbtn.active,.navbtn:hover{background:#eaf2fc;color:var(--blue);font-weight:700}
+.content{min-width:0}.welcome{background:white;padding:21px;border-radius:14px;border:1px solid var(--line);margin-bottom:18px}.welcome h3{margin:0 0 6px;color:var(--navy)}.welcome p{margin:0;color:var(--muted);font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}.service{padding:18px;cursor:pointer;transition:.15s}.service:hover{transform:translateY(-2px);box-shadow:0 8px 22px #17345c12}.ico{font-size:25px;margin-bottom:12px}.service h4{margin:0 0 7px;color:var(--navy)}.service p{margin:0;color:var(--muted);font-size:13px;line-height:1.45}
+.panel{padding:21px}.panel h3{margin:0 0 15px;color:var(--navy)}.hidden{display:none}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}th{background:#f6f8fc;color:#475569}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:8px;margin:6px 0 13px;font:inherit}label{font-size:13px;font-weight:700;color:#475569}
+.primary{border:0;background:var(--blue);color:white;border-radius:8px;padding:11px 16px;cursor:pointer;font-weight:700}.notice{background:#eaf7f1;color:#126344;padding:12px;border-radius:8px;margin:12px 0;font-size:14px}
+.book{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.book small{color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+.modal{position:fixed;inset:0;background:#0f172a99;display:none;place-items:center;padding:20px}.modal.show{display:grid}.dialog{background:white;border-radius:14px;padding:24px;width:min(410px,100%);box-shadow:0 20px 60px #0003}.dialog h3{margin-top:0;color:var(--navy)}.close{float:right;border:0;background:transparent;font-size:22px;cursor:pointer}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}aside{display:grid;grid-template-columns:repeat(2,1fr);gap:3px}}
+@media(max-width:500px){.cards{grid-template-columns:1fr}.hero h2{font-size:23px}header{padding:18px 5%}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">OTM</div><div><h1>Universitet elektron xizmatlari</h1><p>Talabalar va o‘qituvchilar uchun yagona portal</p></div></div>
+ <button onclick="openLogin()">Kirish / Shaxsiy kabinet</button>
+</header>
+<section class="hero"><h2>Elektron xizmatlar portaliga xush kelibsiz!</h2><p>O‘quv jarayoni, dars jadvali, baholar, elektron kutubxona va murojaat xizmatlaridan bitta platforma orqali foydalaning.</p></section>
+<main class="wrap">
+<div class="layout">
+<aside>
+ <button class="navbtn active" data-page="home">🏠 Bosh sahifa</button>
+ <button class="navbtn" data-page="schedule">📅 Dars jadvali</button>
+ <button class="navbtn" data-page="grades">📊 Baholar</button>
+ <button class="navbtn" data-page="library">📚 Elektron kutubxona</button>
+ <button class="navbtn" data-page="application">📝 Elektron ariza</button>
+ <button class="navbtn" data-page="profile">👤 Shaxsiy kabinet</button>
+ <button class="navbtn" data-page="about">ℹ️ Universitet haqida</button>
+</aside>
+<div class="content">
+<section id="home" class="page">
+ <div class="welcome"><h3 id="welcomeTitle">Assalomu alaykum!</h3><p>Kerakli xizmatni tanlang. Ushbu loyiha mustaqil ta’lim uchun tayyorlangan namuna veb-saytdir.</p></div>
+ <div class="cards">
+  <div class="service" onclick="showPage('schedule')"><div class="ico">📅</div><h4>Dars jadvali</h4><p>Haftalik darslar va auditoriyalar bilan tanishing.</p></div>
+  <div class="service" onclick="showPage('grades')"><div class="ico">📊</div><h4>Baholar</h4><p>Namunaviy fanlar bo‘yicha baholarni ko‘ring.</p></div>
+  <div class="service" onclick="showPage('library')"><div class="ico">📚</div><h4>Elektron kutubxona</h4><p>O‘quv materiallari ro‘yxatini ko‘ring.</p></div>
+  <div class="service" onclick="showPage('application')"><div class="ico">📝</div><h4>Elektron ariza</h4><p>Universitetga murojaat yuborish formasini to‘ldiring.</p></div>
+  <div class="service" onclick="showPage('profile')"><div class="ico">👤</div><h4>Shaxsiy kabinet</h4><p>Talaba ma’lumotlari bilan tanishing.</p></div>
+  <div class="service" onclick="showPage('about')"><div class="ico">ℹ️</div><h4>Universitet haqida</h4><p>Ta’lim muassasasi haqida umumiy ma’lumot.</p></div>
+ </div>
+ <div class="panel"><h3>So‘nggi e’lonlar</h3><p>• Yangi semestr dars jadvali joylashtirildi.</p><p>• Elektron kutubxona bo‘limiga yangi o‘quv materiallari qo‘shildi.</p><p>• Talabalar murojaatlarini elektron shaklda yuborishlari mumkin.</p></div>
+</section>
+<section id="schedule" class="page hidden"><div class="panel"><h3>Haftalik dars jadvali</h3><table><tr><th>Kun</th><th>Fan</th><th>Vaqt</th><th>Auditoriya</th></tr><tr><td>Dushanba</td><td>Ingliz tili</td><td>09:00–10:20</td><td>204</td></tr><tr><td>Seshanba</td><td>Matematika</td><td>10:30–11:50</td><td>305</td></tr><tr><td>Chorshanba</td><td>Informatika</td><td>09:00–10:20</td><td>Laboratoriya 2</td></tr><tr><td>Payshanba</td><td>Fizika</td><td>12:00–13:20</td><td>108</td></tr><tr><td>Juma</td><td>Web dasturlash</td><td>09:00–10:20</td><td>302</td></tr></table><p style="color:#64748b;font-size:12px">Eslatma: jadval namunaviy ma’lumotlardan iborat.</p></div></section>
+<section id="grades" class="page hidden"><div class="panel"><h3>O‘zlashtirish ko‘rsatkichlari</h3><table><tr><th>Fan</th><th>Ball</th><th>Holat</th></tr><tr><td>Ingliz tili</td><td>86</td><td>Yaxshi</td></tr><tr><td>Matematika</td><td>92</td><td>A’lo</td></tr><tr><td>Informatika</td><td>88</td><td>Yaxshi</td></tr><tr><td>Fizika</td><td>79</td><td>Yaxshi</td></tr></table><p style="color:#64748b;font-size:12px">Baholar faqat namuna sifatida keltirilgan.</p></div></section>
+<section id="library" class="page hidden"><div class="panel"><h3>Elektron kutubxona</h3><div class="book"><div><b>Web dasturlash asoslari</b><br><small>O‘quv qo‘llanma · Informatika</small></div><span>PDF</span></div><div class="book"><div><b>Ingliz tili grammatikasi</b><br><small>O‘quv qo‘llanma · Til</small></div><span>PDF</span></div><div class="book"><div><b>Oliy matematika</b><br><small>Darslik · Matematika</small></div><span>PDF</span></div><div class="book"><div><b>Axborot texnologiyalari</b><br><small>O‘quv qo‘llanma · IT</small></div><span>PDF</span></div><p style="color:#64748b;font-size:12px">Bu bo‘limda hozircha namuna kitoblar ko‘rsatilgan.</p></div></section>
+<section id="application" class="page hidden"><div class="panel"><h3>Elektron ariza yuborish</h3><form id="appForm"><label>F.I.Sh.</label><input required placeholder="Ism va familiyangiz"><label>Elektron pochta</label><input required type="email" placeholder="example@mail.com"><label>Murojaat turi</label><select><option>Ma’lumotnoma olish</option><option>Kontrakt masalasi</option><option>Ta’lim jarayoni bo‘yicha</option><option>Boshqa murojaat</option></select><label>Murojaat matni</label><textarea required rows="4" placeholder="Murojaatingizni yozing..."></textarea><button class="primary">Arizani yuborish</button></form><div id="formMessage"></div></div></section>
+<section id="profile" class="page hidden"><div class="panel"><h3>Shaxsiy kabinet</h3><p><b>Foydalanuvchi:</b> <span id="profileName">Mehmon</span></p><p><b>Ta’lim muassasasi:</b> Namunaviy oliy ta’lim muassasasi</p><p><b>Bo‘lim:</b> Talaba kabineti</p><p><b>Holati:</b> <span style="color:var(--green)">Demo rejim</span></p><button class="primary" onclick="openLogin()">Ma’lumotlarni kiritish</button><p style="color:#64748b;font-size:12px">Haqiqiy shaxsiy ma’lumotlar va universitet bazasi bilan ulanmagan.</p></div></section>
+<section id="about" class="page hidden"><div class="panel"><h3>Universitet haqida</h3><p>Ushbu portal oliy ta’lim muassasasining elektron xizmatlarini yagona joyda jamlash uchun ishlab chiqilgan namunaviy loyiha hisoblanadi.</p><p><b>Asosiy vazifa:</b> talabalar va o‘qituvchilarga axborot hamda xizmatlardan qulay foydalanish imkonini yaratish.</p><p><b>Aloqa:</b> info@university.uz (namuna)</p></div></section>
+</div></div></main>
+<footer>© 2026 OTM elektron xizmatlari portali · Mustaqil ta’lim uchun demo loyiha</footer>
+<div class="modal" id="loginModal"><div class="dialog"><button class="close" onclick="closeLogin()">×</button><h3>Tizimga kirish</h3><p style="font-size:13px;color:#64748b">Namuna kabinetga kirish uchun ismingizni kiriting.</p><form id="loginForm"><label>F.I.Sh. yoki ism</label><input id="userName" required placeholder="Masalan: Abdulaziz"><label>Parol (demo)</label><input type="password" placeholder="Istalgan parol" required><button class="primary" style="width:100%">Kirish</button></form><p style="font-size:11px;color:#94a3b8">Bu faqat ko‘rgazmali demo. Haqiqiy autentifikatsiya mavjud emas.</p></div></div>
+<script>
+const pages=document.querySelectorAll('.page'), nav=document.querySelectorAll('.navbtn');
+function showPage(id){pages.forEach(p=>p.classList.toggle('hidden',p.id!==id));nav.forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});}
+nav.forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function openLogin(){document.getElementById('loginModal').classList.add('show')}
+function closeLogin(){document.getElementById('loginModal').classList.remove('show')}
+document.getElementById('loginForm').addEventListener('submit',e=>{e.preventDefault();let n=document.getElementById('userName').value.trim();document.getElementById('welcomeTitle').textContent='Xush kelibsiz, '+n+'!';document.getElementById('profileName').textContent=n;closeLogin();showPage('profile')});
+document.getElementById('appForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('formMessage').innerHTML='<div class="notice">Arizangiz demo rejimida qabul qilindi. Haqiqiy saytda bu ma’lumot serverga yuboriladi.</div>';e.target.reset()});
+document.getElementById('loginModal').addEventListener('click',e=>{if(e.target.id==='loginModal')closeLogin()});
+</script>
+</body></html>
